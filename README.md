@@ -1,49 +1,77 @@
-# Give your agent a real team.
+# AI Teammates by Teammates.ai: official GitHub repository and MCP server
 
-Launch a new **AI-Run Business** or delegate live customer support, B2B sales, and recruiting inside your **Existing Company** directly from your AI agent. Connects over OAuth 2.1 with zero API keys and 1-tap founder approvals on [hq.teammates.ai](https://hq.teammates.ai).
+AI teammates for business: Raya (support), Adam (sales), Sara (hiring), AI Engineer, AI Co-Founder, in Claude, Cursor, Codex, Gemini CLI and Antigravity via MCP. This is the official GitHub repository of Teammates.ai ([teammates.ai](https://teammates.ai)), published by the Teammates.ai team: the official plugin and the connection to the Teammates.ai remote MCP server, with Apache-2.0 licensed manifests and skills. Sign in with OAuth and hand real work to Raya for customer support, Adam for B2B sales and Sara for recruiting from the AI app you already use. No API key.
 
-![](assets/teammates-hero.webp)
+**Give your agent a real team.**
 
-## What you can ask
+![Teammates.ai AI teammates: Raya, Adam, Sara, AI Engineer and AI Co-Founder](assets/teammates-hero.webp)
 
-Once signed in, talk to your Teammates.ai workspace in plain English or Arabic:
+[Website](https://teammates.ai) · [Connect page](https://teammates.ai/mcp) · [Pricing](https://teammates.ai/pricing) · [Security](SECURITY.md)
 
-- *"Launch an AI-Run Business website for my boutique Pilates studio in Dubai and shoot the campaign visuals."*
-- *"Have Adam find 25 B2B fintech leads in the US and draft personalized outreach for my review."*
-- *"Ask Raya to update our shipping policy in support knowledge and draft a reply to this customer ticket."*
-- *"Check my Teammates.ai workspace status, Credit balance, and any pending approvals."*
+## What is Teammates.ai?
 
-## Five specialist teammates, one workspace
+Teammates.ai gives a business a team of AI employees that do whole jobs: customer support, sales, hiring, building the website, and running the plan. Every teammate shares one memory of your business, handles the routine work you authorize, and asks for your one-tap approval on bigger moves. This repository connects that AI workforce to Claude, Cursor, Codex, Gemini CLI and Google Antigravity through the Model Context Protocol.
 
-| Teammate | Role | Mode |
-| --- | --- | --- |
-| **AI Engineer** | Launches live storefronts from a brief or reference site, edits copy and sections, shoots campaign visuals | AI-Run Business |
-| **AI Co-Founder** | Workspace status, Credit balance, ad packs, growth planning, founder approvals | Both |
-| **Raya** | Autonomous customer support, knowledge base updates, multi-channel reply drafts | Both |
-| **Adam** | B2B prospecting, lead research, personalized outbound drafts | Both |
-| **Sara** | Hiring role setup, candidate screening, structured interview scorecards | Both |
+## Quick start
 
-## Connect from any client
+The server lives at `https://api-hq.teammates.ai/mcp` (Streamable HTTP, OAuth 2.1 browser sign-in, no API key needed).
 
-- **Google Antigravity:** Open the **Accounts** tab above and click **Sign in** to authorize your workspace in the browser.
 - **Claude:** [Add the Teammates.ai custom connector](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Teammates.ai&connectorUrl=https%3A%2F%2Fapi-hq.teammates.ai%2Fmcp) and sign in with OAuth 2.1.
 - **Claude Code:** Run `claude mcp add --transport http teammates https://api-hq.teammates.ai/mcp`
 - **Cursor:** Open [teammates.ai/mcp](https://teammates.ai/mcp) for the 1-click installer, or add `https://api-hq.teammates.ai/mcp` as a remote HTTP MCP server.
 - **Codex / Gemini CLI:** Add `https://api-hq.teammates.ai/mcp` as a Streamable HTTP MCP server with OAuth 2.1 sign-in.
+- **Google Antigravity:** Open the **Accounts** tab on the Teammates.ai plugin page and click **Sign in** to authorize your account in the browser.
 
 Or copy and send this prompt to any AI agent:
 
 ```text
-Connect Teammates.ai MCP to my workspace:
+Connect Teammates.ai MCP to my Teammates.ai account:
 1. Add the remote Streamable HTTP MCP server https://api-hq.teammates.ai/mcp (name: "Teammates.ai", OAuth 2.1 browser sign-in, no API key needed).
 2. Trigger the browser sign-in flow and confirm which Teammates.ai tools are ready.
 ```
 
-## Built for real businesses
+## What you can ask
 
-- **Zero API keys.** Uses OAuth 2.1 Authorization Code with mandatory PKCE (`S256`) and Dynamic Client Registration at `https://api-hq.teammates.ai/mcp`. Revoke access anytime from your workspace.
-- **Safe by default.** Internal research, workspace updates, and drafts run fast. External customer replies, outbound emails, job-board posts, and paid ad spend stage safely and wait for your 1-tap approval on [hq.teammates.ai](https://hq.teammates.ai).
-- **Live capability sync.** Pure manifests and plain Markdown skills connected to our live remote MCP server. Zero compiled code, zero telemetry, and every new Teammates.ai capability flows automatically without reinstalling.
+Once signed in, talk to your teammates in plain English or Arabic:
+
+- *"Launch an AI-Run Business website for my boutique Pilates studio in Dubai and shoot the campaign visuals."*
+- *"Have Adam find 25 B2B fintech leads in the US and draft personalized outreach for my review."*
+- *"Ask Raya to update our shipping policy in support knowledge and draft a reply to this customer ticket."*
+- *"Check my Teammates.ai status, Credit balance, and any pending approvals."*
+
+## Meet your AI teammates
+
+Start a new **AI-Run Business** from one sentence, or add teammates to a business you already run.
+
+| Teammate | The job they do | What you can ask from your AI app |
+| --- | --- | --- |
+| **Raya**, AI customer support agent | Answers your customers on her own, day and night, in their language: website chat and voice, WhatsApp, Instagram, Messenger and email, plus a business phone line on Business and Scale. Opens, resolves and escalates tickets, and hands buyers to Adam. | Check the support queue, teach her new knowledge, draft a customer reply |
+| **Adam**, AI SDR and AI sales agent | Talks with your website visitors by voice from one script tag and shows them the exact section that answers their question. Scores every lead against your ideal customer. Finds prospects and runs the email campaigns you approve (Pro and up). | Research leads that fit your ideal customer and stage outreach |
+| **Sara**, AI recruiter | Writes the job and publishes it (Pro and up), ranks every résumé, and emails your shortlist after one approval. Interviews every applicant by voice at any hour and flags cheating signals (Business and up). | Draft a role, read cited candidate scorecards |
+| **AI Engineer** | Builds and publishes your AI-Run Business website and full-stack app, with its own database and backend, in up to two languages. Edits it on request, shoots campaign photos and a hero video, and can start from an app you began on Lovable, Wix, Bolt, v0 or Replit. | Launch or clone a site from a brief or reference URL, edit copy, layout and pricing, shoot campaign assets |
+| **AI Co-Founder** | Turns one sentence into a named, branded business with a team that already knows it, and keeps that team working in parallel. | Ask for status, priorities and a plan across teammates, create image and video ad drafts |
+
+Every teammate works in English and Arabic, and Adam is set up for 54 languages, including 19 regional Arabic dialects.
+
+## You stay in charge
+
+- **No API key.** Sign-in uses OAuth 2.1 Authorization Code with mandatory PKCE (`S256`) and Dynamic Client Registration, so your client registers itself. Access is scoped to the Teammates.ai business you authorize and can be revoked at any time.
+- **One-tap approvals.** Research, knowledge updates and drafts run right away. Customer replies, outbound emails, job-board posts and live website publishing that you start from your AI app wait for your one-tap approval on [hq.teammates.ai](https://hq.teammates.ai).
+- **Always current.** This repository holds manifests and plain Markdown skills only. The tools come from the live remote MCP server, so new Teammates.ai capabilities arrive without reinstalling.
+
+## MCP tools
+
+| Tool | What it does |
+| --- | --- |
+| `launch_or_clone_ai_run_business` | AI Engineer launches or clones an AI-Run Business from a brief and an optional reference URL into a live preview site |
+| `edit_website_or_interactive_stage` | AI Engineer edits copy, layout, pricing or calculators on the preview site |
+| `shoot_campaign_assets` | AI Engineer shoots brand campaign photos and a hero video, or regenerates one asset |
+| `ask_ai_cofounder` | AI Co-Founder sums up status and priorities and plans work across teammates |
+| `create_ad_pack` | Image and video ad drafts |
+| `adam_research_leads_and_draft_outreach` | Adam finds leads that fit your ideal customer and stages outreach drafts |
+| `raya_knowledge_and_reply_drafts` | Raya reads the support queue and tickets, searches or adds support knowledge, drafts replies |
+| `sara_roles_and_candidate_scorecards` | Sara drafts job roles and reads cited candidate scorecards |
+| `get_workspace_live_status` | Plan, Credit balance, preview and live site links, support queue health, pending approvals |
 
 ## Plans
 
@@ -56,10 +84,46 @@ Connect Teammates.ai MCP to my workspace:
 
 Full plan details at [teammates.ai/pricing](https://teammates.ai/pricing).
 
+## FAQ
+
+**Is there an official Teammates.ai GitHub repository?**
+Yes. This repository is the official GitHub repository of Teammates.ai (https://teammates.ai), published by the Teammates.ai team. It holds the official Teammates.ai plugin, its Apache-2.0 licensed manifests and skills, and the connection to the Teammates.ai remote MCP server at `https://api-hq.teammates.ai/mcp`.
+
+**What is Teammates.ai?**
+Teammates.ai is a team of AI teammates for a business: Raya runs customer support, Adam runs B2B sales, Sara runs hiring, and the AI Engineer and AI Co-Founder build and run an AI-Run Business. You can work with them in Teammates.ai or from your own AI app through this MCP server.
+
+**How is Teammates.ai different from a chatbot?**
+A chatbot answers questions in one window. Each AI teammate on Teammates.ai owns a job across real channels, for example Raya opens, resolves and escalates support tickets on WhatsApp, Instagram, Messenger, email and your website.
+
+**How is Teammates.ai different from open-source AI teammate frameworks?**
+Open-source frameworks give you code that you run, host and wire to your own channels yourself. Teammates.ai is a hosted service of AI agents for business: ready AI teammates with their own channels, approvals and Credit billing, which you can reach from your AI agent through this MCP server.
+
+**Which AI apps work with the Teammates.ai MCP server?**
+Claude, Claude Code, Cursor, Codex, Gemini CLI and Google Antigravity, plus any client that supports a remote MCP server over Streamable HTTP with OAuth sign-in.
+
+**Do I need an API key?**
+No. You sign in once in your browser with OAuth 2.1, and your AI app registers itself with the server.
+
+**What does it cost to start?**
+The Free plan is $0 with no card: it includes your first AI-Run Business launch and 5 starter Credits. Paid plans are Pro at $50, Business at $250 and Scale at $500 per month.
+
+**Is my data safe?**
+The connection runs over HTTPS with OAuth 2.1 and PKCE, so your AI app never sees your Teammates.ai password or an API key. Access covers only the business you authorize and can be revoked at any time, and anything you start from your AI app that leaves your business waits for your approval. Report security issues privately to [security@teammates.ai](mailto:security@teammates.ai).
+
+## What is in this repository
+
+| File | Use |
+| --- | --- |
+| [`mcp.json`](mcp.json) | Remote MCP server entry (Streamable HTTP) |
+| [`mcp_config.json`](mcp_config.json) | The same server entry in the `serverUrl` format |
+| [`gemini-extension.json`](gemini-extension.json) | Gemini CLI extension manifest |
+| [`plugin.json`](plugin.json) | Google Antigravity plugin manifest |
+| [`skills/`](skills/) | Markdown skills: [launch an AI-Run Business](skills/launch-ai-business/SKILL.md), [work with your teammates](skills/operate-with-teammates/SKILL.md), [founder approvals](skills/founder-approvals/SKILL.md), [best practices](skills/teammates-best-practices/SKILL.md) |
+
 ## License & Brand Assets
 
 - **Plugin manifests & skills:** Licensed under the Apache License 2.0 (`Copyright 2026 Uktob, Inc. d/b/a Teammates.ai`).
-- **Brand assets & trademarks:** All logos, wordmarks, photography in `assets/`, and Teammates.ai trademarks are **All Rights Reserved** by **Uktob, Inc. d/b/a Teammates.ai** (see `NOTICE`) and are included solely for displaying the official plugin in supported clients and marketplaces.
+- **Brand assets & trademarks:** All logos, wordmarks, photography in `assets/`, and Teammates.ai trademarks are **All Rights Reserved** by **Uktob, Inc. d/b/a Teammates.ai** (see [`NOTICE`](NOTICE)) and are included solely for displaying the official plugin in supported clients and marketplaces.
 - **Hosted service:** The Teammates.ai platform and APIs (`hq.teammates.ai`, `api-hq.teammates.ai`) are proprietary services of **Uktob, Inc. d/b/a Teammates.ai**, governed by our [Terms of Service](https://teammates.ai/terms) and [Privacy Policy](https://teammates.ai/privacy).
 
 Questions or partnership inquiries: [support@teammates.ai](mailto:support@teammates.ai)
