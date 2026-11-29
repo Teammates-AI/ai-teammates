@@ -20,7 +20,7 @@
     "url": "https://teammates.ai"
   },
   "homepage": "https://teammates.ai/mcp",
-  "repository": "https://github.com/UktobAI/teammates-plugin",
+  "repository": "https://github.com/UktobAI/teammates-mcp",
   "license": "Apache-2.0",
   "keywords": [
     "teammates",
