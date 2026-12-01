@@ -6,7 +6,7 @@ AI teammates for business: Raya (support), Adam (sales), Sara (hiring), AI Engin
 
 ![Teammates.ai AI teammates: Raya, Adam, Sara, AI Engineer and AI Co-Founder](assets/teammates-hero.webp)
 
-[Website](https://teammates.ai) · [Connect page](https://teammates.ai/mcp) · [Pricing](https://teammates.ai/pricing) · [Security](SECURITY.md)
+[Website](https://teammates.ai) · [Connect page](https://teammates.ai/mcp) · [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=ai.teammates) · [Pricing](https://teammates.ai/pricing) · [Security](SECURITY.md)
 
 ## What is Teammates.ai?
 
