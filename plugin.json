@@ -3,14 +3,14 @@
   "name": "teammates",
   "displayName": "Teammates.ai",
   "version": "1.1.1",
-  "description": "Launch an AI-Run Business or delegate live operations to autonomous AI Teammates from your agent. Connects AI Engineer (websites and visuals), AI Co-Founder, Raya (support), Adam (B2B sales), and Sara (recruiting) over OAuth 2.1 with 1-tap founder approvals.",
+  "description": "Launch an AI-Run Business or delegate live operations to autonomous AI Teammates from your agent. Connects AI Engineer (websites and apps), AI Co-Founder, Raya (support), Adam (B2B sales), and Sara (recruiting) over OAuth 2.1 with founder approvals.",
   "logo": "assets/logo.svg",
   "category": [
     "Business",
     "Productivity"
   ],
   "suggestedPrompts": [
-    "Launch an AI-Run Business website from my brief and shoot campaign visuals",
+    "Launch an AI-Run Business website from my brief and show me the preview",
     "Have Adam find B2B leads and draft outreach, or ask Raya to update support docs",
     "Check my Teammates.ai workspace status, Credit balance, and pending approvals"
   ],

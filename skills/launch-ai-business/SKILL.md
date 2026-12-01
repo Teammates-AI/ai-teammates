@@ -1,11 +1,10 @@
 ---
 name: launch-ai-business
 description: >-
-  Launch, customize, and shoot campaign visuals for an AI-Run Business website
-  using Teammates.ai AI Engineer. Use when the user wants to start a new
-  business from a brief, clone a reference layout into a live storefront, edit
-  website copy, pricing, or interactive sections, or generate campaign
-  photography and ad drafts.
+  Launch and customize an AI-Run Business website using Teammates.ai AI
+  Engineer. Use when the user wants to start a new business from a brief, clone
+  a reference layout into a live storefront, edit website copy, pricing, or
+  interactive sections, or write ad copy drafts.
 ---
 
 # Launch an AI-Run Business with AI Engineer
@@ -25,13 +24,25 @@ Call `launch_or_clone_ai_run_business` with:
 - A crisp, concrete `brief` describing the offer, target customers, location, language (English or Arabic), and any user-supplied pricing.
 - Optional `reference_url` only when the user explicitly shared a reference website.
 
-Report the live preview URL, status, and any confirmation steps in plain English. Never invent prices, discounts, or URLs not returned by the server.
+The call answers before the site is built. Say the launch has started only when `status` is `launch_started`, and never that it is done. For `launch_brief_staged`, say the brief is saved and nothing is running yet. If a launch already exists, say so. Never invent prices, discounts, or URLs not returned by the server.
+
+- A launch is not a teammate run. Follow it with `get_workspace_live_status`, not `get_run_result`: `launch_stage` and `launch_progress_percent` say how far it is.
+- `preview_url` is a preview. Say the business is live only when `live_url` is returned.
+- Never call the launch tool a second time to check on a launch.
+- A domain passed in `publish_custom_domain` is not connected by the call. It waits for the founder at `founder_approval_url`.
 
 ## Step 3: Iterate on Copy, Pricing, or Interactive Sections
 
 When the user asks to change headlines, pricing, layout, calculators, or interactive stages, call `edit_website_or_interactive_stage` with the exact requested changes. Never invent prices or discounts the user did not supply.
 
-## Step 4: Shoot Campaign Visuals and Stage Ad Packs
+- An edit changes the draft at `preview_url`, never the live site. Say "the draft is updated" only when `status` is `edit_applied` or `awaiting_founder_approval`; with `awaiting_founder_approval` the live change waits for the founder. For any other `status`, pass on `message` and claim no change of your own.
+- If `edit_website_or_interactive_stage` answers `turn_started`, AI Engineer makes the change in its own run and nothing is done yet. Fetch the outcome with `get_run_result` and the `run_id`; what waits for the founder is in its `waiting_approvals`.
+- Set `publish_live` only when the user asks to publish. It does not publish: the site goes live only after the founder approves at the `founder_approval_url` the result returns. With no such link in the result, pass on `message`.
+- A price change can wait for the owner's approval (`price_change_pending`). Repeat what `message` says about a price and state no other.
 
-- Call `shoot_campaign_assets` for cohesive brand photography or hero video (or pass a specific `asset_id` to regenerate one single visual without redoing the entire shoot).
-- Call `create_ad_pack` when the user wants ready-to-approve ad creatives. Always report staged ad packs using the **Pending 1-tap founder approval** template; paid ad spend never runs until the founder approves on `https://hq.teammates.ai`.
+## Step 4: Write Ad Copy Drafts
+
+- Call `create_ad_pack` when the user wants ad copy drafts. It returns a draft only (`creative_draft_markdown`): no ad is launched, no ad money is spent, and nothing waits for approval. Writing the pack uses Credits: report the cost only from `credits_charged`. Paid Meta ads start only on the Ads page in Teammates, where the founder approves the full cost.
+- If a call's `status` is `plan_required`, use the **Call refused** template in `teammates-best-practices/references/reply-templates.md` and stop.
+
+The server's `ai_run_storefront_launch` prompt starts a launch from a brief. Follow only the steps whose tool is in your tool list.
