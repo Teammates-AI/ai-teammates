@@ -35,6 +35,7 @@ Connect Teammates.ai MCP to my Teammates.ai account:
 Once signed in, talk to your teammates in plain English or Arabic:
 
 - *"Launch an AI-Run Business website for my boutique Pilates studio in Dubai and show me the preview site."*
+- *"Shoot campaign photos and a hero video for the studio launch."* (not offered in Claude's apps)
 - *"Have Adam find 25 B2B fintech leads in the US and draft personalized outreach for my review."*
 - *"Ask Raya to update our shipping policy in support knowledge and draft a reply to this customer ticket."*
 - *"Check my Teammates.ai status, Credit balance, and any pending approvals."*
@@ -48,7 +49,7 @@ Start a new **AI-Run Business** from one sentence, or add teammates to a busines
 | **Raya**, AI customer support agent | Answers your customers on her own, day and night, in their language: website chat and voice, WhatsApp, Instagram, Messenger and email, plus a business phone line on Business and Scale. Opens, resolves and escalates tickets, and hands buyers to Adam. | Check the support queue, teach her new knowledge, draft a customer reply |
 | **Adam**, AI SDR and AI sales agent | Talks with your website visitors by voice from one script tag and shows them the exact section that answers their question. Scores every lead against your ideal customer. Finds prospects and runs the email campaigns you approve (Pro and up). | Research leads that fit your ideal customer and stage outreach |
 | **Sara**, AI recruiter | Writes the job and publishes it (Pro and up), ranks every résumé, and emails your shortlist after one approval. Interviews every applicant by voice at any hour and flags cheating signals (Business and up). | Draft a role, read cited candidate scorecards |
-| **AI Engineer** | Builds and publishes your AI-Run Business website and full-stack app, with its own database and backend, in up to two languages. Edits it on request, and can start from an app you began on Lovable, Wix, Bolt, v0 or Replit. | Launch or clone a site from a brief or reference URL, edit copy, layout and pricing |
+| **AI Engineer** | Builds and publishes your AI-Run Business website and full-stack app, with its own database and backend, in up to two languages. Edits it on request, shoots campaign photos and a hero video, and can start from an app you began on Lovable, Wix, Bolt, v0 or Replit. | Launch or clone a site from a brief or reference URL, edit copy, layout and pricing, shoot campaign assets |
 | **AI Co-Founder** | Turns one sentence into a named, branded business with a team that already knows it, and keeps that team working in parallel. | Ask for status, priorities and a plan across teammates, write ad copy drafts |
 
 Every teammate works in English and Arabic, and Adam is set up for 54 languages, including 19 regional Arabic dialects.
@@ -65,6 +66,7 @@ Every teammate works in English and Arabic, and Adam is set up for 54 languages,
 | --- | --- |
 | `launch_or_clone_ai_run_business` | AI Engineer launches or clones an AI-Run Business from a brief and an optional reference URL into a live preview site |
 | `edit_website_or_interactive_stage` | AI Engineer edits copy, layout, pricing or calculators on the preview site |
+| `shoot_campaign_assets` | AI Engineer shoots brand campaign photos and a hero video, or regenerates one asset. For AI-Run Businesses. Not offered when you connect from Claude's apps |
 | `ask_ai_cofounder` | AI Co-Founder sums up status and priorities and plans work across teammates |
 | `create_ad_pack` | Ad copy drafts (paid Meta ads start only on the Ads page in Teammates) |
 | `adam_research_leads_and_draft_outreach` | Adam finds leads that fit your ideal customer and stages outreach drafts |
