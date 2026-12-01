@@ -3,8 +3,29 @@
   "name": "ai.teammates/workforce",
   "title": "Teammates.ai",
   "description": "AI teammates that build, staff, and autonomously run your business on one shared company brain.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://teammates.ai/mcp",
+  "repository": {
+    "url": "https://github.com/UktobAI/ai-teammates",
+    "source": "github",
+    "id": "1472233247"
+  },
+  "icons": [
+    {
+      "src": "https://teammates.ai/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "180x180"
+      ]
+    },
+    {
+      "src": "https://raw.githubusercontent.com/UktobAI/ai-teammates/main/assets/logo.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",
