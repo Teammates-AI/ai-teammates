@@ -1,0 +1,55 @@
+{
+  "name": "teammates",
+  "version": "1.1.4",
+  "description": "Autonomous AI teammates for support, sales, hiring, or any custom role, running your business on one shared company brain.",
+  "author": {
+    "name": "Teammates.ai",
+    "email": "support@teammates.ai",
+    "url": "https://teammates.ai"
+  },
+  "homepage": "https://teammates.ai/mcp",
+  "repository": "https://github.com/UktobAI/ai-teammates",
+  "license": "Apache-2.0",
+  "keywords": [
+    "teammates",
+    "teammates-ai",
+    "ai-teammates",
+    "ai-employees",
+    "customer-support",
+    "sales",
+    "recruiting",
+    "website-builder",
+    "whatsapp",
+    "phone",
+    "mcp"
+  ],
+  "mcpServers": "./.mcp.json",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Teammates",
+    "developerName": "Teammates.ai",
+    "category": "Productivity",
+    "brandColor": "#0047AF",
+    "brandColorDark": "#3B82F6",
+    "logo": "./assets/logo.png",
+    "logoDark": "./assets/logo.png",
+    "composerIcon": "./assets/logo.svg",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "shortDescription": "Autonomous AI teammates for support, sales, hiring, or any custom role, running your business.",
+    "longDescription": "Teammates.ai gives your business a full team of AI employees that build your website, answer customers, win sales, and screen job applicants, all sharing one memory of your company, right from Codex.\n\nWhat you can do from Codex:\n- Build and update your website or web app: Describe your business in one sentence (or import an existing site) and launch a live site you can edit anytime.\n- Handle customer support (Raya, your AI support teammate): Check open customer tickets, update your help docs and policies, and draft accurate replies across web chat, phone, WhatsApp, and email.\n- Find leads and write sales outreach (Adam, your AI sales teammate): Find matching B2B prospects and draft personalized outreach emails in 54+ languages.\n- Screen job applicants (Sara, your AI recruiter): Write new job posts and review structured candidate evaluations based on real interviews and CVs.\n- Check in with your AI Co-Founder and custom teammates: Get a quick status update on your business, priorities, Credit balance, and pending approvals, or delegate tasks to any custom AI teammate you built.\n\nYou stay in full control: Research, drafts, and help-doc updates happen right away, while sending emails to customers, replying to tickets, and publishing live site changes wait for your one-tap approval in Teammates.ai.",
+    "defaultPrompt": [
+      "Check my Teammates.ai workspace status, Credit balance, preview site link, and pending approvals",
+      "Ask Raya to check our customer support queue and update our help docs",
+      "Ask Adam to find 5 matching B2B leads and draft personalized outreach for my approval"
+    ],
+    "websiteURL": "https://teammates.ai/mcp",
+    "supportURL": "https://teammates.ai/help",
+    "privacyPolicyURL": "https://teammates.ai/legal/privacy-policy",
+    "termsOfServiceURL": "https://teammates.ai/legal/terms",
+    "screenshots": []
+  }
+}
