@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.teammates/workforce",
+  "title": "Teammates.ai",
+  "description": "AI teammates that build, staff, and autonomously run your business on one shared company brain.",
+  "version": "1.0.0",
+  "websiteUrl": "https://teammates.ai/mcp",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api-hq.teammates.ai/mcp"
+    }
+  ]
+}
