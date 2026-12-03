@@ -6,7 +6,7 @@
   "version": "1.0.1",
   "websiteUrl": "https://teammates.ai/mcp",
   "repository": {
-    "url": "https://github.com/UktobAI/ai-teammates",
+    "url": "https://github.com/Teammates-AI/ai-teammates",
     "source": "github",
     "id": "1472233247"
   },
@@ -19,7 +19,7 @@
       ]
     },
     {
-      "src": "https://raw.githubusercontent.com/UktobAI/ai-teammates/main/assets/logo.svg",
+      "src": "https://raw.githubusercontent.com/Teammates-AI/ai-teammates/main/assets/logo.svg",
       "mimeType": "image/svg+xml",
       "sizes": [
         "any"
