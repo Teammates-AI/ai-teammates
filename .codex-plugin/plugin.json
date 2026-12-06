@@ -52,7 +52,8 @@
     "termsOfServiceURL": "https://teammates.ai/legal/terms",
     "screenshots": [
       "./assets/screenshots/hq-command-center-light.png",
-      "./assets/screenshots/hq-command-center-dark.png"
+      "./assets/screenshots/hq-command-center-dark.png",
+      "./assets/screenshots/hq-sales-pipeline-light.png"
     ]
   }
 }
