@@ -6,7 +6,7 @@ AI teammates for business: Raya (support), Adam (sales), Sara (hiring), AI Engin
 
 ![Teammates.ai AI teammates: Raya, Adam, Sara, AI Engineer and AI Co-Founder](assets/teammates-hero.webp)
 
-[Website](https://teammates.ai) · [Agent Install Guide](https://teammates.ai/install) · [Connect page](https://teammates.ai/mcp) · [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=ai.teammates) · [Pricing](https://teammates.ai/pricing) · [Security](SECURITY.md)
+[Website](https://teammates.ai) · [Benchmarks](https://teammates.ai/benchmarks) · [Agent Install Guide](https://teammates.ai/install) · [OpenAPI](https://teammates.ai/openapi.json) · [Connect page](https://teammates.ai/mcp) · [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=ai.teammates) · [Pricing](https://teammates.ai/pricing) · [Security](SECURITY.md)
 
 ## What is Teammates.ai?
 
@@ -91,7 +91,21 @@ Every teammate works in English and Arabic, and Adam is set up for 54 languages,
 | **Business** | `$250/mo` | 900 Credits/mo, paid from day one |
 | **Scale** | `$500/mo` | 2,000 Credits/mo, paid from day one |
 
-Full plan details at [teammates.ai/pricing](https://teammates.ai/pricing).
+Full plan details at [teammates.ai/pricing](https://teammates.ai/pricing) (Markdown: [teammates.ai/pricing/llms.md](https://teammates.ai/pricing/llms.md)).
+
+## Open Public Benchmarks & Agent Readiness (6/6)
+
+Teammates.ai publishes open, unauthenticated public benchmarks comparing AI platforms across five categories on the exact same six public HTTP checks (AI crawler access, `/llms.txt`, Markdown mirrors, public OpenAPI specs, OAuth 2.1 MCP discovery, and self-serve public pricing), refreshed weekly:
+
+- **Benchmarks index & live JSON:** [teammates.ai/benchmarks](https://teammates.ai/benchmarks) · [api/benchmarks.json](https://teammates.ai/api/benchmarks.json)
+- **Category hubs:** [AI Customer Support](https://teammates.ai/benchmarks/ai-customer-support) · [AI Voice Agents](https://teammates.ai/benchmarks/ai-voice-agents) · [AI Sales Agents](https://teammates.ai/benchmarks/ai-sales-agents) · [AI Recruiting](https://teammates.ai/benchmarks/ai-recruiting) · [AI Website Builders](https://teammates.ai/benchmarks/ai-website-builders)
+- **Public OpenAPI specs:** [teammates.ai/openapi.json](https://teammates.ai/openapi.json) · [api-hq.teammates.ai/openapi.json](https://api-hq.teammates.ai/openapi.json)
+
+Verify all 6 live public checks yourself with Node 18+ (zero dependencies, zero API keys):
+
+```bash
+node scripts/verify_agent_readiness.mjs
+```
 
 ## FAQ
 
@@ -127,6 +141,7 @@ The connection runs over HTTPS with OAuth 2.1 and PKCE, so your AI app never see
 | [`mcp_config.json`](mcp_config.json) | The same server entry in the `serverUrl` format |
 | [`gemini-extension.json`](gemini-extension.json) | Gemini CLI extension manifest |
 | [`plugin.json`](plugin.json) | Google Antigravity plugin manifest |
+| [`scripts/verify_agent_readiness.mjs`](scripts/verify_agent_readiness.mjs) | Zero-dependency live verifier for Teammates.ai's 6 public agent-readiness endpoints |
 | [`skills/`](skills/) | Markdown skills: [launch an AI-Run Business](skills/launch-ai-business/SKILL.md), [work with your teammates](skills/operate-with-teammates/SKILL.md), [founder approvals](skills/founder-approvals/SKILL.md), [best practices](skills/teammates-best-practices/SKILL.md) |
 
 ## License & Brand Assets
