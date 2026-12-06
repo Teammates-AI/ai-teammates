@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "teammates",
   "displayName": "Teammates.ai",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "description": "Give your agent a full AI company. Teammates.ai builds, staffs, and autonomously runs your business across support, phone, WhatsApp, sales, and recruiting on one shared brain.",
   "logo": "assets/logo.svg",
   "category": [
