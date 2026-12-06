@@ -6,7 +6,7 @@ AI teammates for business: Raya (support), Adam (sales), Sara (hiring), AI Engin
 
 ![Teammates.ai AI teammates: Raya, Adam, Sara, AI Engineer and AI Co-Founder](assets/teammates-hero.webp)
 
-[Website](https://teammates.ai) · [Connect page](https://teammates.ai/mcp) · [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=ai.teammates) · [Pricing](https://teammates.ai/pricing) · [Security](SECURITY.md)
+[Website](https://teammates.ai) · [Agent Install Guide](https://teammates.ai/install) · [Connect page](https://teammates.ai/mcp) · [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=ai.teammates) · [Pricing](https://teammates.ai/pricing) · [Security](SECURITY.md)
 
 ## What is Teammates.ai?
 
@@ -22,12 +22,10 @@ The server lives at `https://api-hq.teammates.ai/mcp` (Streamable HTTP, OAuth 2.
 - **Codex / Gemini CLI:** Add `https://api-hq.teammates.ai/mcp` as a Streamable HTTP MCP server with OAuth 2.1 sign-in.
 - **Google Antigravity:** Open the **Accounts** tab on the Teammates.ai plugin page and click **Sign in** to authorize your account in the browser.
 
-Or copy and send this prompt to any AI agent:
+Or copy and send this one-line prompt to any AI agent:
 
 ```text
-Connect Teammates.ai MCP to my Teammates.ai account:
-1. Add the remote Streamable HTTP MCP server https://api-hq.teammates.ai/mcp (name: "Teammates.ai", OAuth 2.1 browser sign-in, no API key needed).
-2. Trigger the browser sign-in flow and confirm which Teammates.ai tools are ready.
+Connect Teammates.ai MCP to my workspace using https://teammates.ai/install
 ```
 
 ## What you can ask

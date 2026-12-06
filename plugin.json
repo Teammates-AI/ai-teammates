@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "teammates",
   "displayName": "Teammates.ai",
-  "version": "1.1.5",
+  "version": "1.1.6",
   "description": "Give your agent a full AI company. Teammates.ai builds, staffs, and autonomously runs your business across support, phone, WhatsApp, sales, and recruiting on one shared brain.",
   "logo": "assets/logo.svg",
   "category": [
@@ -10,7 +10,7 @@
     "Productivity"
   ],
   "suggestedPrompts": [
-    "Launch an AI-Run Business website from my brief, then shoot campaign photos and a hero video",
+    "Launch an AI-Run Business website from my brief and check the live preview",
     "Have Adam find B2B leads and draft outreach, or ask Raya to update support docs",
     "Check my Teammates.ai workspace status, Credit balance, and pending approvals"
   ],
@@ -20,6 +20,7 @@
     "url": "https://teammates.ai"
   },
   "homepage": "https://teammates.ai/mcp",
+  "installUrl": "https://teammates.ai/install",
   "repository": "https://github.com/Teammates-AI/ai-teammates",
   "license": "Apache-2.0",
   "keywords": [
