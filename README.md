@@ -12,6 +12,16 @@ AI teammates for business: Raya (support), Adam (sales), Sara (hiring), AI Engin
 
 Teammates.ai gives a business a team of AI employees that do whole jobs: customer support, sales, hiring, building the website, and running the plan. Every teammate shares one memory of your business, handles the routine work you authorize, and asks for your one-tap approval on bigger moves. This repository connects that AI workforce to Claude, Cursor, Codex, Gemini CLI and Google Antigravity through the Model Context Protocol.
 
+## Inside Teammates HQ
+
+Open **Teammates HQ** right inside Google Antigravity, Claude, or ChatGPT to see your live Credits, pending approvals, active teammate runs, and Support, Sales, and Hiring queues in one command center.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/hq-command-center-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/screenshots/hq-command-center-light.png" />
+  <img alt="Teammates HQ command center showing Credits, pending approvals, active teammate runs, and Support, Sales, and Hiring tabs" src="assets/screenshots/hq-command-center-light.png" />
+</picture>
+
 ## Quick start
 
 The server lives at `https://api-hq.teammates.ai/mcp` (Streamable HTTP, OAuth 2.1 browser sign-in, no API key needed).
