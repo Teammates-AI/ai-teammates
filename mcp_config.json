@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "teammates": {
+    "hq": {
       "serverUrl": "https://api-hq.teammates.ai/mcp"
     }
   }
