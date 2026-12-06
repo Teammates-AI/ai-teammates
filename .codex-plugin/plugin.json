@@ -50,6 +50,9 @@
     "supportURL": "https://teammates.ai/help",
     "privacyPolicyURL": "https://teammates.ai/legal/privacy-policy",
     "termsOfServiceURL": "https://teammates.ai/legal/terms",
-    "screenshots": []
+    "screenshots": [
+      "./assets/screenshots/hq-command-center-light.png",
+      "./assets/screenshots/hq-command-center-dark.png"
+    ]
   }
 }
