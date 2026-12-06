@@ -3,7 +3,7 @@
   "name": "ai.teammates/workforce",
   "title": "Teammates.ai",
   "description": "AI teammates that build, staff, and autonomously run your business on one shared company brain.",
-  "version": "1.0.2",
+  "version": "1.1.6",
   "websiteUrl": "https://teammates.ai/mcp",
   "repository": {
     "url": "https://github.com/Teammates-AI/ai-teammates",
@@ -31,5 +31,12 @@
       "type": "streamable-http",
       "url": "https://api-hq.teammates.ai/mcp"
     }
-  ]
+  ],
+  "extensions": {
+    "com.openai": {
+      "websiteUrl": "https://teammates.ai/mcp",
+      "installUrl": "https://teammates.ai/install",
+      "openApiSpec": "https://api-hq.teammates.ai/openapi.json"
+    }
+  }
 }
