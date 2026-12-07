@@ -1,0 +1,96 @@
+name: Publish Official MCP Registry
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - server.json
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-mcp-registry
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'Teammates-AI/ai-teammates' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check if server.json version is already published
+        id: check
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+
+          with open("server.json", "r", encoding="utf-8") as f:
+              spec = json.load(f)
+          name = spec["name"]
+          version = spec["version"]
+          req = urllib.request.urlopen(
+              f"https://registry.modelcontextprotocol.io/v0/servers?search={name.split('/')[0]}",
+              timeout=15,
+          )
+          data = json.loads(req.read().decode("utf-8"))
+          published = any(
+              (item.get("server") or {}).get("name") == name
+              and (item.get("server") or {}).get("version") == version
+              for item in data.get("servers") or []
+          )
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"name={name}\n")
+              out.write(f"version={version}\n")
+              out.write(f"published={'true' if published else 'false'}\n")
+          print(f"{name}@{version} already_published={published}")
+          PY
+
+      - name: Install mcp-publisher
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.23/mcp-publisher_linux_amd64.tar.gz" -o /tmp/mcp-publisher.tar.gz
+          tar -xzf /tmp/mcp-publisher.tar.gz -C /tmp
+          install -m 0755 /tmp/mcp-publisher /usr/local/bin/mcp-publisher
+          rm -f /tmp/mcp-publisher.tar.gz /tmp/mcp-publisher
+
+      - name: Validate server.json
+        run: mcp-publisher validate server.json
+
+      - name: Login and publish new version
+        if: steps.check.outputs.published != 'true'
+        env:
+          MCP_PRIVATE_KEY: ${{ secrets.MCP_REGISTRY_PRIVATE_KEY }}
+        run: |
+          if [ -z "$MCP_PRIVATE_KEY" ]; then
+            echo "::error::MCP_REGISTRY_PRIVATE_KEY secret is not configured."
+            exit 1
+          fi
+          mcp-publisher login http --domain teammates.ai
+          mcp-publisher publish server.json
+
+      - name: Verify live registry
+        run: |
+          python3 - <<'PY'
+          import json, sys, urllib.request
+
+          with open("server.json", "r", encoding="utf-8") as f:
+              spec = json.load(f)
+          name, version = spec["name"], spec["version"]
+          req = urllib.request.urlopen(
+              f"https://registry.modelcontextprotocol.io/v0/servers?search={name.split('/')[0]}",
+              timeout=15,
+          )
+          data = json.loads(req.read().decode("utf-8"))
+          found = any(
+              (item.get("server") or {}).get("name") == name
+              and (item.get("server") or {}).get("version") == version
+              for item in data.get("servers") or []
+          )
+          if not found:
+              print(f"ERROR: {name}@{version} not found on live registry", file=sys.stderr)
+              sys.exit(1)
+          print(f"OK: {name}@{version} verified live on Official MCP Registry")
+          PY
