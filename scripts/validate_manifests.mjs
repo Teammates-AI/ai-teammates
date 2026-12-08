@@ -11,12 +11,32 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const EXPECTED_MCP_URL = 'https://api-hq.teammates.ai/mcp';
 const VERSIONED_MANIFESTS = [
   'plugin.json',
+  '.antigravity-plugin/plugin.json',
   '.claude-plugin/plugin.json',
   '.codex-plugin/plugin.json',
   '.cursor-plugin/plugin.json',
   'gemini-extension.json',
   'server.json',
 ];
+const ANTIGRAVITY_ALLOWED_KEYS = new Set([
+  '$schema',
+  'name',
+  'displayName',
+  'display_name',
+  'description',
+  'version',
+  'disabled',
+  'logo',
+  'suggestedPrompts',
+  'suggested_prompts',
+  'skills',
+  'author',
+  'homepage',
+  'repository',
+  'license',
+  'keywords',
+  'extensions',
+]);
 
 const errors = [];
 const versions = new Map();
@@ -56,8 +76,21 @@ for (const rel of ['.mcp.json', 'mcp.json', 'mcp_config.json', 'gemini-extension
   }
 }
 
-// Verify plugin.json suggestedPrompts obey SOURCE.md guardrail (no photo/video/shoot mentions)
-const rootPlugin = JSON.parse(fs.readFileSync(path.join(ROOT, 'plugin.json'), 'utf8'));
+// Verify plugin.json and .antigravity-plugin/plugin.json strictly match Antigravity v1 schema
+const rootPluginRaw = fs.readFileSync(path.join(ROOT, 'plugin.json'), 'utf8');
+const agyPluginRaw = fs.readFileSync(path.join(ROOT, '.antigravity-plugin/plugin.json'), 'utf8');
+if (rootPluginRaw !== agyPluginRaw) {
+  errors.push('plugin.json and .antigravity-plugin/plugin.json must stay identical');
+}
+const rootPlugin = JSON.parse(rootPluginRaw);
+for (const rel of ['plugin.json', '.antigravity-plugin/plugin.json']) {
+  const parsed = JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
+  for (const key of Object.keys(parsed)) {
+    if (!ANTIGRAVITY_ALLOWED_KEYS.has(key)) {
+      errors.push(`${rel} contains unknown Antigravity schema key "${key}"`);
+    }
+  }
+}
 const forbiddenMediaRe = /\b(photo|photos|video|videos|shoot|shooting|shoot_campaign_assets)\b/i;
 for (const prompt of rootPlugin.suggestedPrompts ?? []) {
   if (forbiddenMediaRe.test(String(prompt))) {
