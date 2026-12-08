@@ -30,7 +30,7 @@ The server lives at `https://api-hq.teammates.ai/mcp` (Streamable HTTP, OAuth 2.
 - **Claude Code:** Run `claude mcp add --transport http teammates https://api-hq.teammates.ai/mcp`
 - **Cursor:** Open [teammates.ai/mcp](https://teammates.ai/mcp) for the 1-click installer, or add `https://api-hq.teammates.ai/mcp` as a remote HTTP MCP server.
 - **Codex / Gemini CLI:** Add `https://api-hq.teammates.ai/mcp` as a Streamable HTTP MCP server with OAuth 2.1 sign-in.
-- **Google Antigravity:** Open the **Accounts** tab on the Teammates.ai plugin page and click **Sign in** to authorize your account in the browser.
+- **Google Antigravity:** Install directly with `agy plugin install https://github.com/Teammates-AI/ai-teammates` (or from Customizations), then open the **Accounts** tab on the Teammates.ai plugin page and click **Sign in** to authorize your account in the browser. Includes interactive **MCP Apps** cards inline in chat plus **Teammates HQ** in the side panel and left sidebar under **Plugins**.
 
 Or copy and send this one-line prompt to any AI agent:
 
@@ -140,7 +140,7 @@ The connection runs over HTTPS with OAuth 2.1 and PKCE, so your AI app never see
 | [`mcp.json`](mcp.json) | Remote MCP server entry (Streamable HTTP) |
 | [`mcp_config.json`](mcp_config.json) | The same server entry in the `serverUrl` format |
 | [`gemini-extension.json`](gemini-extension.json) | Gemini CLI extension manifest |
-| [`plugin.json`](plugin.json) | Google Antigravity plugin manifest |
+| [`plugin.json`](plugin.json) / [`.antigravity-plugin/plugin.json`](.antigravity-plugin/plugin.json) | Google Antigravity plugin manifests |
 | [`scripts/verify_agent_readiness.mjs`](scripts/verify_agent_readiness.mjs) | Zero-dependency live verifier for Teammates.ai's 6 public agent-readiness endpoints |
 | [`skills/`](skills/) | Markdown skills: [launch an AI-Run Business](skills/launch-ai-business/SKILL.md), [work with your teammates](skills/operate-with-teammates/SKILL.md), [founder approvals](skills/founder-approvals/SKILL.md), [best practices](skills/teammates-best-practices/SKILL.md) |
 
