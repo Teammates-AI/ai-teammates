@@ -23,5 +23,6 @@
     "mcp"
   ],
   "mcpServers": "./.mcp.json",
+  "icon": ".claude-plugin/icon.png",
   "privacyPolicyUrl": "https://teammates.ai/legal/privacy-policy"
 }
