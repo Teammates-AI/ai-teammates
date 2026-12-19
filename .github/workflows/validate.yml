@@ -2,9 +2,9 @@ name: Validate Plugin Manifests
 
 on:
   push:
-    branches: [main]
+    branches: [main, codex/claude-directory-submission]
   pull_request:
-    branches: [main]
+    branches: [main, codex/claude-directory-submission]
 
 jobs:
   validate:

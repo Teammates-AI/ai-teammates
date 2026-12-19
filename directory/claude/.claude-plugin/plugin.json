@@ -1,32 +1,28 @@
 {
   "name": "teammates-workforce",
-  "version": "1.1.7",
-  "description": "Review pending decisions, check support requests and draft replies in your Teammates.ai workspace.",
+  "version": "1.2.0",
+  "description": "Check your Teammates.ai plan, Credits and app connections, and review existing support tickets with read-only access.",
   "author": {
     "name": "Teammates.ai",
     "email": "support@teammates.ai",
     "url": "https://teammates.ai"
   },
-  "homepage": "https://teammates.ai/mcp",
+  "homepage": "https://teammates.ai",
   "repository": "https://github.com/Teammates-AI/ai-teammates",
   "license": "Apache-2.0",
   "keywords": [
     "teammates",
     "teammates-ai",
-    "ai-teammates",
-    "ai-employees",
-    "ai-run-business",
-    "customer-support",
-    "sales",
-    "recruiting",
-    "website-builder",
-    "mcp"
+    "workspace-status",
+    "support-tickets",
+    "app-connections",
+    "read-only"
   ],
   "mcpServers": "./.mcp.json",
   "displayName": "Teammates.ai",
   "supportUrl": "https://teammates.ai/help",
-  "documentationUrl": "https://teammates.ai/mcp",
+  "documentationUrl": "https://github.com/Teammates-AI/ai-teammates/blob/codex/claude-directory-submission/directory/claude/README.md",
   "termsOfServiceUrl": "https://teammates.ai/legal/terms",
-  "icon": ".claude-plugin/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://teammates.ai/legal/privacy-policy"
 }
