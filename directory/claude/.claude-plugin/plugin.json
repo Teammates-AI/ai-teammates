@@ -1,0 +1,27 @@
+{
+  "name": "teammates-workforce",
+  "version": "1.1.7",
+  "description": "Review pending decisions, check support requests and draft replies in your Teammates.ai workspace.",
+  "author": {
+    "name": "Teammates.ai",
+    "email": "support@teammates.ai",
+    "url": "https://teammates.ai"
+  },
+  "homepage": "https://teammates.ai/mcp",
+  "repository": "https://github.com/Teammates-AI/ai-teammates",
+  "license": "Apache-2.0",
+  "keywords": [
+    "teammates",
+    "teammates-ai",
+    "ai-teammates",
+    "ai-employees",
+    "ai-run-business",
+    "customer-support",
+    "sales",
+    "recruiting",
+    "website-builder",
+    "mcp"
+  ],
+  "mcpServers": "./.mcp.json",
+  "privacyPolicyUrl": "https://teammates.ai/legal/privacy-policy"
+}
