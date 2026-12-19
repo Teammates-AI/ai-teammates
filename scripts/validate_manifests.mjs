@@ -70,8 +70,13 @@ function validateClaudePackage() {
   assert.deepEqual(JSON.parse(read('.mcp.json')), {
     mcpServers: { teammates: { type: 'http', url: EXPECTED_MCP_URL } },
   });
-  for (const key of ['homepage', 'documentationUrl', 'privacyPolicyUrl', 'termsOfServiceUrl', 'supportUrl']) {
-    assert.equal(new URL(manifest[key]).protocol, 'https:', key);
+  // A valid HTTPS URL can still point to an unpublished branch or the wrong page.
+  const pages = {
+    homepage: '', documentationUrl: '/mcp', supportUrl: '/help',
+    privacyPolicyUrl: '/legal/privacy-policy', termsOfServiceUrl: '/legal/terms',
+  };
+  for (const [key, route] of Object.entries(pages)) {
+    assert.equal(manifest[key], 'https://teammates.ai' + route, key);
   }
   const market = JSON.parse(fs.readFileSync(path.join(ROOT, '.claude-plugin/marketplace.json'), 'utf8'));
   assert.ok(!fs.existsSync(path.join(ROOT, '.claude-plugin/plugin.json')), 'Root plugin loads other hosts’ skills');

@@ -21,7 +21,7 @@
   "mcpServers": "./.mcp.json",
   "displayName": "Teammates.ai",
   "supportUrl": "https://teammates.ai/help",
-  "documentationUrl": "https://github.com/Teammates-AI/ai-teammates/blob/codex/claude-directory-submission/directory/claude/README.md",
+  "documentationUrl": "https://teammates.ai/mcp",
   "termsOfServiceUrl": "https://teammates.ai/legal/terms",
   "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://teammates.ai/legal/privacy-policy"
