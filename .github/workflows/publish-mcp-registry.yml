@@ -7,90 +7,110 @@ on:
       - server.json
   workflow_dispatch:
 
-permissions:
-  contents: read
+# This repository is public. Neither job needs GitHub credentials or checkout.
+permissions: {}
 
 concurrency:
   group: publish-mcp-registry
   cancel-in-progress: false
 
 jobs:
-  publish:
+  preflight:
     if: github.repository == 'Teammates-AI/ai-teammates' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
+    outputs:
+      missing: ${{ steps.check.outputs.missing }}
     steps:
-      - uses: actions/checkout@v4
+      - &prepare
+        name: Verify release inputs and validate the manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          curl -fsS --retry 2 --max-time 25 \
+            "https://raw.githubusercontent.com/Teammates-AI/ai-teammates/$GITHUB_SHA/server.json" -o server.json
 
-      - name: Check if server.json version is already published
+          # v1.8.23 release asset 841278548. Review both the GitHub asset digest
+          # and upstream checksums when bumping. Never fetch the expected hash at runtime.
+          cd "$RUNNER_TEMP"
+          curl -fsSL --proto '=https' --proto-redir '=https' --retry 2 --max-time 30 \
+            "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.23/mcp-publisher_linux_amd64.tar.gz" -o publisher.tar.gz
+          echo 'd338561760933e87af6dfce4673b0b9e76d2bb7b954f8d090a9285a77a2d449c  publisher.tar.gz' | sha256sum --check --strict
+          tar -xOzf publisher.tar.gz mcp-publisher > mcp-publisher
+          chmod 700 mcp-publisher
+          "$RUNNER_TEMP/mcp-publisher" validate "$GITHUB_WORKSPACE/server.json"
+
+      - &check_release
+        name: Check the exact release on the registry
         id: check
-        run: |
+        run: &check |
           python3 - <<'PY'
-          import json, os, urllib.request
+          import json, os, re, time, urllib.error, urllib.request
 
-          with open("server.json", "r", encoding="utf-8") as f:
-              spec = json.load(f)
-          name = spec["name"]
-          version = spec["version"]
-          req = urllib.request.urlopen(
-              f"https://registry.modelcontextprotocol.io/v0/servers?search={name.split('/')[0]}",
-              timeout=15,
-          )
-          data = json.loads(req.read().decode("utf-8"))
-          published = any(
-              (item.get("server") or {}).get("name") == name
-              and (item.get("server") or {}).get("version") == version
-              for item in data.get("servers") or []
-          )
-          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
-              out.write(f"name={name}\n")
-              out.write(f"version={version}\n")
-              out.write(f"published={'true' if published else 'false'}\n")
-          print(f"{name}@{version} already_published={published}")
-          PY
-
-      - name: Install mcp-publisher
-        run: |
-          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.23/mcp-publisher_linux_amd64.tar.gz" -o /tmp/mcp-publisher.tar.gz
-          tar -xzf /tmp/mcp-publisher.tar.gz -C /tmp
-          install -m 0755 /tmp/mcp-publisher /usr/local/bin/mcp-publisher
-          rm -f /tmp/mcp-publisher.tar.gz /tmp/mcp-publisher
-
-      - name: Validate server.json
-        run: mcp-publisher validate server.json
-
-      - name: Login and publish new version
-        if: steps.check.outputs.published != 'true'
-        env:
-          MCP_PRIVATE_KEY: ${{ secrets.MCP_REGISTRY_PRIVATE_KEY }}
-        run: |
-          if [ -z "$MCP_PRIVATE_KEY" ]; then
-            echo "::error::MCP_REGISTRY_PRIVATE_KEY secret is not configured."
-            exit 1
-          fi
-          mcp-publisher login http --domain teammates.ai
-          mcp-publisher publish server.json
-
-      - name: Verify live registry
-        run: |
-          python3 - <<'PY'
-          import json, sys, urllib.request
-
-          with open("server.json", "r", encoding="utf-8") as f:
+          with open("server.json", encoding="utf-8") as f:
               spec = json.load(f)
           name, version = spec["name"], spec["version"]
-          req = urllib.request.urlopen(
-              f"https://registry.modelcontextprotocol.io/v0/servers?search={name.split('/')[0]}",
-              timeout=15,
-          )
-          data = json.loads(req.read().decode("utf-8"))
-          found = any(
-              (item.get("server") or {}).get("name") == name
-              and (item.get("server") or {}).get("version") == version
-              for item in data.get("servers") or []
-          )
-          if not found:
-              print(f"ERROR: {name}@{version} not found on live registry", file=sys.stderr)
-              sys.exit(1)
-          print(f"OK: {name}@{version} verified live on Official MCP Registry")
+          remote = [{"type": "streamable-http", "url": "https://api-hq.teammates.ai/mcp"}]
+          if (name != "ai.teammates/workforce" or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version)
+                  or spec.get("remotes") != remote or spec.get("packages")):
+              raise SystemExit("Unexpected registry target or version")
+
+          url = f"https://registry.modelcontextprotocol.io/v0.1/servers/ai.teammates%2Fworkforce/versions/{version}"
+          verify = os.getenv("VERIFY_PUBLISHED") == "true"
+          for delay in ([0, 2, 4, 8] if verify else [0]):
+              time.sleep(delay)
+              try:
+                  with urllib.request.urlopen(url, timeout=15) as response:
+                      record = json.load(response)
+              except urllib.error.HTTPError as err:
+                  if err.code != 404:
+                      raise
+                  continue
+              live = record["server"]
+              if (live["name"] != name or live["version"] != version or live["remotes"] != remote
+                      or live.get("packages") or record["_meta"]["io.modelcontextprotocol.registry/official"]["status"] != "active"):
+                  raise SystemExit("Live registry entry does not match the approved target")
+              print(f"Verified {name}@{version} on the Official MCP Registry")
+              break
+          else:
+              if verify:
+                  raise SystemExit("Could not verify the published version")
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+                  out.write("missing=true\n")
           PY
+
+  publish:
+    needs: preflight
+    if: needs.preflight.outputs.missing == 'true'
+    environment: mcp-registry
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      # Re-fetch and re-verify after approval. Never execute artifacts from the other runner.
+      - *prepare
+      - *check_release
+
+      - name: Authenticate for this release only
+        if: steps.check.outputs.missing == 'true'
+        env:
+          HOME: ${{ runner.temp }}/mcp-home
+          MCP_PRIVATE_KEY: ${{ secrets.MCP_REGISTRY_PRIVATE_KEY }}
+        run: |
+          : "${MCP_PRIVATE_KEY:?Registry signing key is not configured}"
+          exec "$RUNNER_TEMP/mcp-publisher" login http --domain teammates.ai
+
+      - name: Publish with the temporary registry token
+        if: steps.check.outputs.missing == 'true'
+        env:
+          HOME: ${{ runner.temp }}/mcp-home
+        run: '"$RUNNER_TEMP/mcp-publisher" publish server.json'
+
+      - name: Remove the temporary registry token
+        if: always()
+        run: rm -f "$RUNNER_TEMP/mcp-home/.config/mcp-publisher/token.json"
+
+      - name: Verify the published version
+        env:
+          VERIFY_PUBLISHED: 'true'
+        run: *check
