@@ -1,0 +1,28 @@
+{
+  "name": "teammates-workforce",
+  "version": "1.2.0",
+  "description": "Check your Teammates.ai plan, Credits and app connections, and review existing support tickets with read-only access.",
+  "author": {
+    "name": "Teammates.ai",
+    "email": "support@teammates.ai",
+    "url": "https://teammates.ai"
+  },
+  "homepage": "https://teammates.ai",
+  "repository": "https://github.com/Teammates-AI/ai-teammates",
+  "license": "Apache-2.0",
+  "keywords": [
+    "teammates",
+    "teammates-ai",
+    "workspace-status",
+    "support-tickets",
+    "app-connections",
+    "read-only"
+  ],
+  "mcpServers": "./.mcp.json",
+  "displayName": "Teammates.ai",
+  "supportUrl": "https://teammates.ai/help",
+  "documentationUrl": "https://teammates.ai/mcp",
+  "termsOfServiceUrl": "https://teammates.ai/legal/terms",
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://teammates.ai/legal/privacy-policy"
+}

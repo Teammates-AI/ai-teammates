@@ -3,6 +3,7 @@
  * Validates version parity, endpoint consistency, and skill guardrails across
  * every multi-host manifest in Teammates-AI/ai-teammates.
  */
+import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,7 +13,6 @@ const EXPECTED_MCP_URL = 'https://api-hq.teammates.ai/mcp';
 const VERSIONED_MANIFESTS = [
   'plugin.json',
   '.antigravity-plugin/plugin.json',
-  '.claude-plugin/plugin.json',
   '.codex-plugin/plugin.json',
   '.cursor-plugin/plugin.json',
   'gemini-extension.json',
@@ -40,6 +40,73 @@ const ANTIGRAVITY_ALLOWED_KEYS = new Set([
 
 const errors = [];
 const versions = new Map();
+
+// Claude always loads a plugin's default skills/ directory. Its marketplace
+// must select the isolated package, never the multi-host repository root.
+function validateClaudePackage() {
+  const dir = path.join(ROOT, 'directory/claude');
+  const read = (rel) => fs.readFileSync(path.join(dir, rel), 'utf8');
+  const skillPath = 'skills/workspace-check/SKILL.md';
+  const files = fs.readdirSync(dir, { recursive: true }).filter((rel) => {
+    const stat = fs.lstatSync(path.join(dir, rel));
+    assert.ok(stat.isFile() || stat.isDirectory(), `Unsupported Claude package entry: ${rel}`);
+    return stat.isFile();
+  });
+  assert.deepEqual(files.map((rel) => rel.split(path.sep).join('/')).sort(), [
+    '.claude-plugin/icon.png', '.claude-plugin/plugin.json', '.mcp.json',
+    'LICENSE', 'NOTICE', 'README.md', skillPath,
+  ]);
+  const manifest = JSON.parse(read('.claude-plugin/plugin.json'));
+  assert.deepEqual(Object.keys(manifest).sort(), [
+    'author', 'description', 'displayName', 'documentationUrl', 'homepage', 'icon', 'keywords',
+    'license', 'mcpServers', 'name', 'privacyPolicyUrl', 'repository', 'supportUrl',
+    'termsOfServiceUrl', 'version',
+  ]);
+  assert.equal(manifest.name, 'teammates-workforce');
+  assert.match(manifest.version, /^\d+\.\d+\.\d+$/);
+  assert.equal(manifest.icon, './.claude-plugin/icon.png');
+  assert.equal(manifest.license, 'Apache-2.0');
+  assert.equal(manifest.mcpServers, './.mcp.json');
+  assert.deepEqual(JSON.parse(read('.mcp.json')), {
+    mcpServers: { teammates: { type: 'http', url: EXPECTED_MCP_URL } },
+  });
+  // A valid HTTPS URL can still point to an unpublished branch or the wrong page.
+  const pages = {
+    homepage: '', documentationUrl: '/mcp', supportUrl: '/help',
+    privacyPolicyUrl: '/legal/privacy-policy', termsOfServiceUrl: '/legal/terms',
+  };
+  for (const [key, route] of Object.entries(pages)) {
+    assert.equal(manifest[key], 'https://teammates.ai' + route, key);
+  }
+  const market = JSON.parse(fs.readFileSync(path.join(ROOT, '.claude-plugin/marketplace.json'), 'utf8'));
+  assert.ok(!fs.existsSync(path.join(ROOT, '.claude-plugin/plugin.json')), 'Root plugin loads other hosts’ skills');
+  assert.deepEqual(market.plugins, [{
+    name: manifest.name, source: './directory/claude', description: manifest.description,
+  }]);
+  const readme = read('README.md').replace(/```[\s\S]*?```/g, '');
+  assert.ok(readme.trim().split(/\s+/).length >= 40, 'Claude requires a README of at least 40 words');
+  assert.ok(readme.includes(EXPECTED_MCP_URL), 'Disclose the server in the Claude README');
+  const skill = read(skillPath);
+  assert.match(skill, /^---\r?\nname: workspace-check\r?\ndescription: [^\r\n]+\r?\n---\r?\n/);
+  // Inline code in this skill denotes the tool names and queue actions. The
+  // remote server enforces permissions independently of these instructions.
+  const allowed = new Set([
+    'get_workspace_live_status', 'check_connected_apps', 'manage_support_queue', 'list', 'get_ticket',
+  ]);
+  const references = [...skill.matchAll(/`([^`]+)`/g)].map((match) => match[1]);
+  assert.deepEqual(new Set(references), allowed);
+  for (const text of [skill, readme, manifest.description, ...manifest.keywords]) {
+    for (const id of text.match(/\b[a-z]\w*_\w+\b/gi) ?? []) {
+      assert.ok(allowed.has(id), `Unexpected Claude tool or action: ${id}`);
+    }
+  }
+}
+
+try {
+  validateClaudePackage();
+} catch (err) {
+  errors.push(`Claude directory package: ${err.message}`);
+}
 
 for (const rel of VERSIONED_MANIFESTS) {
   const full = path.join(ROOT, rel);

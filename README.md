@@ -1,6 +1,8 @@
 # AI Teammates by Teammates.ai: official GitHub repository and MCP server
 
-AI teammates for business: Raya (support), Adam (sales), Sara (hiring), AI Engineer, AI Co-Founder, in Claude, Cursor, Codex, Gemini CLI and Antigravity via MCP. This is the official GitHub repository of Teammates.ai ([teammates.ai](https://teammates.ai)), published by the Teammates.ai team: the official plugin and the connection to the Teammates.ai remote MCP server, with Apache-2.0 licensed manifests and skills. Sign in with OAuth and hand real work to Raya for customer support, Adam for B2B sales and Sara for recruiting from the AI app you already use. No API key.
+**[Claude and Claude Code](directory/claude/README.md) have read-only access.** Check your workspace mode, plan, Credit balance and app connections. If your role permits, check support queue counts, list tickets or ask Claude to summarize a ticket in chat.
+
+AI teammates for business: Raya (support), Adam (sales), Sara (hiring), AI Engineer, AI Co-Founder, in Cursor, Codex, Gemini CLI and Antigravity via MCP. This is the official GitHub repository of Teammates.ai ([teammates.ai](https://teammates.ai)), published by the Teammates.ai team: the official plugin and the connection to the Teammates.ai remote MCP server, with Apache-2.0 licensed manifests and skills. Sign in with OAuth and hand real work to Raya for customer support, Adam for B2B sales and Sara for recruiting from the AI app you already use. No API key.
 
 **Give your agent a real team.**
 
@@ -10,11 +12,11 @@ AI teammates for business: Raya (support), Adam (sales), Sara (hiring), AI Engin
 
 ## What is Teammates.ai?
 
-Teammates.ai gives a business a team of AI employees that do whole jobs: customer support, sales, hiring, building the website, and running the plan. Every teammate shares one memory of your business, handles the routine work you authorize, and asks for your one-tap approval on bigger moves. This repository connects that AI workforce to Claude, Cursor, Codex, Gemini CLI and Google Antigravity through the Model Context Protocol.
+Teammates.ai gives a business a team of AI employees that do whole jobs: customer support, sales, hiring, building the website, and running the plan. Every teammate shares one memory of your business, handles the routine work you authorize, and asks for your one-tap approval on bigger moves. This repository connects that AI workforce to Cursor, Codex, Gemini CLI and Google Antigravity through the Model Context Protocol.
 
 ## Inside Teammates HQ
 
-Open **Teammates HQ** right inside Google Antigravity, Claude, or ChatGPT to see your live Credits, pending approvals, active teammate runs, and Support, Sales, and Hiring queues in one command center.
+Open **Teammates HQ** right inside Google Antigravity or ChatGPT to see your live Credits, pending approvals, active teammate runs, and Support, Sales, and Hiring queues in one command center.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/hq-command-center-dark.png" />
@@ -26,13 +28,13 @@ Open **Teammates HQ** right inside Google Antigravity, Claude, or ChatGPT to see
 
 The server lives at `https://api-hq.teammates.ai/mcp` (Streamable HTTP, OAuth 2.1 browser sign-in, no API key needed).
 
-- **Claude:** [Add the Teammates.ai custom connector](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Teammates.ai&connectorUrl=https%3A%2F%2Fapi-hq.teammates.ai%2Fmcp) and sign in with OAuth 2.1.
-- **Claude Code:** Run `claude mcp add --transport http teammates https://api-hq.teammates.ai/mcp`
+- **Claude** · [Add the read-only Teammates.ai connector](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Teammates.ai&connectorUrl=https%3A%2F%2Fapi-hq.teammates.ai%2Fmcp) and sign in through the browser.
+- **Claude Code** · Run `claude mcp add --transport http teammates https://api-hq.teammates.ai/mcp` and sign in through `/mcp`. For the bundled skill, use the [Claude plugin folder](directory/claude/) as the plugin source.
 - **Cursor:** Open [teammates.ai/mcp](https://teammates.ai/mcp) for the 1-click installer, or add `https://api-hq.teammates.ai/mcp` as a remote HTTP MCP server.
 - **Codex / Gemini CLI:** Add `https://api-hq.teammates.ai/mcp` as a Streamable HTTP MCP server with OAuth 2.1 sign-in.
 - **Google Antigravity:** Install directly with `agy plugin install https://github.com/Teammates-AI/ai-teammates` (or from Customizations), then open the **Accounts** tab on the Teammates.ai plugin page and click **Sign in** to authorize your account in the browser. Includes interactive **MCP Apps** cards inline in chat plus **Teammates HQ** in the side panel and left sidebar under **Plugins**.
 
-Or copy and send this one-line prompt to any AI agent:
+For other clients, you can also copy and send this one-line prompt to your AI agent.
 
 ```text
 Connect Teammates.ai MCP to my workspace using https://teammates.ai/install
@@ -40,10 +42,12 @@ Connect Teammates.ai MCP to my workspace using https://teammates.ai/install
 
 ## What you can ask
 
-Once signed in, talk to your teammates in plain English or Arabic:
+In Claude, try “How many Credits do I have left?” or “Which apps need reconnecting?” See the [read-only guide](directory/claude/README.md) for ticket examples.
+
+The following examples and teammate actions apply to other clients that support them.
 
 - *"Launch an AI-Run Business website for my boutique Pilates studio in Dubai and show me the preview site."*
-- *"Shoot campaign photos and a hero video for the studio launch."* (not offered in Claude's apps)
+- *"Shoot campaign photos and a hero video for the studio launch."*
 - *"Have Adam find 25 B2B fintech leads in the US and draft personalized outreach for my review."*
 - *"Ask Raya to update our shipping policy in support knowledge and draft a reply to this customer ticket."*
 - *"Check my Teammates.ai status, Credit balance, and any pending approvals."*
@@ -70,11 +74,13 @@ Every teammate works in English and Arabic, and Adam is set up for 54 languages,
 
 ## MCP tools
 
+Claude and Claude Code use the [read-only workspace tools](directory/claude/README.md). The table below covers other clients.
+
 | Tool | What it does |
 | --- | --- |
 | `launch_or_clone_ai_run_business` | AI Engineer launches or clones an AI-Run Business from a brief and an optional reference URL into a live preview site |
 | `edit_website_or_interactive_stage` | AI Engineer edits copy, layout, pricing or calculators on the preview site |
-| `shoot_campaign_assets` | AI Engineer shoots brand campaign photos and a hero video, or regenerates one asset. For AI-Run Businesses. Not offered when you connect from Claude's apps |
+| `shoot_campaign_assets` | AI Engineer shoots brand campaign photos and a hero video, or regenerates one asset. For AI-Run Businesses. |
 | `ask_ai_cofounder` | AI Co-Founder sums up status and priorities and plans work across teammates |
 | `create_ad_pack` | Ad copy drafts (paid Meta ads start only on the Ads page in Teammates) |
 | `adam_research_leads_and_draft_outreach` | Adam finds leads that fit your ideal customer and stages outreach drafts |
@@ -122,7 +128,7 @@ A chatbot answers questions in one window. Each AI teammate on Teammates.ai owns
 Open-source frameworks give you code that you run, host and wire to your own channels yourself. Teammates.ai is a hosted service of AI agents for business: ready AI teammates with their own channels, approvals and Credit billing, which you can reach from your AI agent through this MCP server.
 
 **Which AI apps work with the Teammates.ai MCP server?**
-Claude, Claude Code, Cursor, Codex, Gemini CLI and Google Antigravity, plus any client that supports a remote MCP server over Streamable HTTP with OAuth sign-in.
+Claude and Claude Code have [read-only access](directory/claude/README.md). Other supported clients include Cursor, Codex, Gemini CLI and Google Antigravity, plus any client that supports a remote MCP server over Streamable HTTP with OAuth sign-in.
 
 **Do I need an API key?**
 No. You sign in once in your browser with OAuth 2.1, and your AI app registers itself with the server.
@@ -140,9 +146,10 @@ The connection runs over HTTPS with OAuth 2.1 and PKCE, so your AI app never see
 | [`mcp.json`](mcp.json) | Remote MCP server entry (Streamable HTTP) |
 | [`mcp_config.json`](mcp_config.json) | The same server entry in the `serverUrl` format |
 | [`gemini-extension.json`](gemini-extension.json) | Gemini CLI extension manifest |
+| [`directory/claude/`](directory/claude/) | Claude plugin with its own read-only skill and remote server configuration |
 | [`plugin.json`](plugin.json) / [`.antigravity-plugin/plugin.json`](.antigravity-plugin/plugin.json) | Google Antigravity plugin manifests |
 | [`scripts/verify_agent_readiness.mjs`](scripts/verify_agent_readiness.mjs) | Zero-dependency live verifier for Teammates.ai's 6 public agent-readiness endpoints |
-| [`skills/`](skills/) | Markdown skills: [launch an AI-Run Business](skills/launch-ai-business/SKILL.md), [work with your teammates](skills/operate-with-teammates/SKILL.md), [founder approvals](skills/founder-approvals/SKILL.md), [best practices](skills/teammates-best-practices/SKILL.md) |
+| [`skills/`](skills/) | Skills for other clients · [launch an AI-Run Business](skills/launch-ai-business/SKILL.md), [work with your teammates](skills/operate-with-teammates/SKILL.md), [founder approvals](skills/founder-approvals/SKILL.md), [best practices](skills/teammates-best-practices/SKILL.md) |
 
 ## License & Brand Assets
 

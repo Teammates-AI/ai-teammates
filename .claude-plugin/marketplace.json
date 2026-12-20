@@ -1,0 +1,16 @@
+{
+  "name": "teammates-ai",
+  "description": "Read-only access to your Teammates.ai workspace from Claude.",
+  "owner": {
+    "name": "Teammates.ai",
+    "email": "support@teammates.ai",
+    "url": "https://teammates.ai"
+  },
+  "plugins": [
+    {
+      "name": "teammates-workforce",
+      "source": "./directory/claude",
+      "description": "Check your Teammates.ai plan, Credits and app connections, and review existing support tickets with read-only access."
+    }
+  ]
+}
